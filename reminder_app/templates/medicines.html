@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Medicine List
+</h2>
+
+<div class="row">
+
+{% for medicine in medicines %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h4 class="card-title">
+                    {{ medicine.medicine_name }}
+                </h4>
+
+                <p class="card-text">
+                    <b>Dosage:</b> {{ medicine.dosage }}
+                </p>
+
+                <p class="card-text">
+                    <b>Time:</b> {{ medicine.time }}
+                </p>
+
+                <a href="{% url 'edit_medicine' medicine.id %}"
+                   class="btn btn-warning">
+                    Edit
+                </a>
+
+                <a href="{% url 'delete_medicine' medicine.id %}"
+                   class="btn btn-danger">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

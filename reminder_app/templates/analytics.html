@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        AI Healthcare Analytics
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Chart JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Icons -->
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:#020617;
+
+            color:white;
+
+            min-height:100vh;
+
+            overflow-x:hidden;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+
+            width:260px;
+
+            height:100vh;
+
+            background:#0f172a;
+
+            position:fixed;
+
+            left:0;
+
+            top:0;
+
+            padding:30px 20px;
+
+            border-right:1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo{
+
+            font-size:28px;
+
+            font-weight:700;
+
+            margin-bottom:50px;
+
+            color:#38bdf8;
+        }
+
+        .menu a{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            padding:15px 18px;
+
+            color:#cbd5e1;
+
+            text-decoration:none;
+
+            border-radius:14px;
+
+            margin-bottom:12px;
+
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+
+            background:#1e293b;
+
+            color:white;
+        }
+
+        .menu a.active{
+
+            background:linear-gradient(
+            135deg,
+            #2563eb,
+            #38bdf8
+            );
+
+            color:white;
+        }
+
+        /* MAIN */
+
+        .main{
+
+            margin-left:260px;
+
+            padding:35px;
+        }
+
+        .topbar{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            margin-bottom:35px;
+        }
+
+        .topbar h1{
+
+            font-size:34px;
+
+            font-weight:700;
+        }
+
+        .topbar p{
+
+            color:#94a3b8;
+        }
+
+        /* STAT CARDS */
+
+        .stat-card{
+
+            background:#0f172a;
+
+            border-radius:24px;
+
+            padding:28px;
+
+            position:relative;
+
+            overflow:hidden;
+
+            border:1px solid rgba(255,255,255,0.06);
+
+            transition:0.3s;
+        }
+
+        .stat-card:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .stat-card h2{
+
+            font-size:42px;
+
+            font-weight:700;
+
+            margin-top:10px;
+        }
+
+        .stat-card p{
+
+            color:#94a3b8;
+
+            margin:0;
+        }
+
+        .icon-box{
+
+            width:60px;
+
+            height:60px;
+
+            border-radius:18px;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            font-size:24px;
+
+            margin-bottom:15px;
+        }
+
+        .bg-blue{
+
+            background:rgba(37,99,235,0.2);
+
+            color:#60a5fa;
+        }
+
+        .bg-green{
+
+            background:rgba(16,185,129,0.2);
+
+            color:#34d399;
+        }
+
+        .bg-red{
+
+            background:rgba(239,68,68,0.2);
+
+            color:#f87171;
+        }
+
+        .bg-yellow{
+
+            background:rgba(245,158,11,0.2);
+
+            color:#fbbf24;
+        }
+
+        /* CHART CARD */
+
+        .chart-card{
+
+            background:#0f172a;
+
+            border-radius:24px;
+
+            padding:25px;
+
+            margin-top:30px;
+
+            border:1px solid rgba(255,255,255,0.06);
+        }
+
+        .chart-title{
+
+            font-size:20px;
+
+            font-weight:600;
+
+            margin-bottom:20px;
+        }
+
+        canvas{
+
+            width:100% !important;
+
+            height:380px !important;
+        }
+
+        /* TABLE */
+
+        .table-dark-custom{
+
+            background:#0f172a;
+
+            border-radius:20px;
+
+            overflow:hidden;
+
+            margin-top:30px;
+        }
+
+        table{
+
+            color:white !important;
+        }
+
+        thead{
+
+            background:#1e293b;
+        }
+
+        tbody tr{
+
+            border-color:rgba(255,255,255,0.05);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:992px){
+
+            .sidebar{
+
+                display:none;
+            }
+
+            .main{
+
+                margin-left:0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        💊 MediCare AI
+
+    </div>
+
+    <div class="menu">
+
+        <a href="/" >
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <a href="/add/">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Medicine
+
+        </a>
+
+        <a href="/analytics/" class="active">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Analytics
+
+        </a>
+
+        <a href="/logout/">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>
+                Healthcare Analytics
+            </h1>
+
+            <p>
+                AI powered medicine insights & data science dashboard
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+
+            <div class="stat-card">
+
+                <div class="icon-box bg-blue">
+
+                    <i class="fa-solid fa-capsules"></i>
+
+                </div>
+
+                <p>Total Medicines</p>
+
+                <h2>{{ total }}</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="stat-card">
+
+                <div class="icon-box bg-green">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <p>Medicines Taken</p>
+
+                <h2>{{ taken }}</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="stat-card">
+
+                <div class="icon-box bg-yellow">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <p>Pending Medicines</p>
+
+                <h2>{{ pending }}</h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="stat-card">
+
+                <div class="icon-box bg-red">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+                <p>Missed Medicines</p>
+
+                <h2>{{ missed }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+
+    <div class="row">
+
+        <div class="col-lg-7">
+
+            <div class="chart-card">
+
+                <div class="chart-title">
+
+                    Weekly Medicine Analytics
+
+                </div>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="chart-card">
+
+                <div class="chart-title">
+
+                    Medicine Distribution
+
+                </div>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+        </div>
+        <div class="col-md-3">
+    <div class="card bg-danger text-white p-3">
+        <h4>Missed</h4>
+        <h2>{{ missed }}</h2>
+    </div>
+</div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-dark-custom">
+
+        <table class="table table-dark table-hover align-middle mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Medicine
+                    </th>
+
+                    <th>
+                        Frequency
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for medicine in medicines %}
+
+                <tr>
+
+                    <td>
+
+                        {{ medicine.medicine_name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ medicine.frequency }}
+
+                    </td>
+
+                    <td>
+
+                        {{ medicine.status }}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+const labels = {{ labels|safe }};
+const data = {{ data|safe }};
+
+new Chart(
+    document.getElementById('barChart'),
+    {
+
+        type:'bar',
+
+        data:{
+
+            labels:labels,
+
+            datasets:[{
+
+                label:'Medicine Count',
+
+                data:data,
+
+                borderWidth:2,
+
+                borderRadius:12
+            }]
+        },
+
+        options:{
+
+            responsive:true,
+
+            plugins:{
+
+                legend:{
+                    labels:{
+                        color:'white'
+                    }
+                }
+            },
+
+            scales:{
+
+                x:{
+                    ticks:{
+                        color:'white'
+                    },
+
+                    grid:{
+                        color:'rgba(255,255,255,0.05)'
+                    }
+                },
+
+                y:{
+                    ticks:{
+                        color:'white'
+                    },
+
+                    grid:{
+                        color:'rgba(255,255,255,0.05)'
+                    }
+                }
+
+            }
+
+        }
+
+    }
+);
+
+new Chart(
+    document.getElementById('pieChart'),
+    {
+
+        type:'doughnut',
+
+        data:{
+
+            labels:labels,
+
+            datasets:[{
+
+                data:data,
+
+                borderWidth:0
+            }]
+        },
+
+        options:{
+
+            plugins:{
+
+                legend:{
+                    labels:{
+                        color:'white'
+                    }
+                }
+
+            }
+
+        }
+
+    }
+);
+
+</script>
+<script>
+var ctx = document.getElementById('medicineChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Taken', 'Pending'],
+        datasets: [{
+            data: [{{ taken }}, {{ pending }}]
+        }]
+    }
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4 rounded-4">
+
+        <h2 class="mb-4 text-primary">
+            💊 Add Medicine
+        </h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Medicine Name
+                </label>
+
+                {{ form.medicine_name }}
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Dosage
+                </label>
+
+                {{ form.dosage }}
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Timing
+                </label>
+
+                {{ form.timing }}
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Frequency
+                </label>
+
+                {{ form.frequency }}
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Start Date
+                    </label>
+
+                    {{ form.start_date }}
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        End Date
+                    </label>
+
+                    {{ form.end_date }}
+
+                </div>
+
+            </div>
+
+            <div class="mb-3 mt-3">
+
+                <label class="form-label">
+                    Medicine Image
+                </label>
+
+                {{ form.medicine_image }}
+
+            </div>
+
+            {% if form.errors %}
+
+<div class="alert alert-danger mt-3">
+    {{ form.errors }}
+</div>
+
+{% endif %}
+
+            <button type="submit"
+                    class="btn btn-primary w-100">
+
+                Save Medicine
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Register | MediCare Pro
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            overflow:hidden;
+
+            background:
+            linear-gradient(
+            135deg,
+            #0f172a,
+            #0f172d,
+            #052736
+            );
+
+            position:relative;
+
+        }
+
+        /* Background Glow */
+
+        body::before{
+
+            content:'';
+
+            position:absolute;
+
+            width:500px;
+
+            height:500px;
+
+            background:rgba(255,255,255,0.08);
+
+            border-radius:50%;
+
+            top:-150px;
+
+            left:-150px;
+
+            filter:blur(20px);
+
+        }
+
+        body::after{
+
+            content:'';
+
+            position:absolute;
+
+            width:400px;
+
+            height:400px;
+
+            background:rgba(255,255,255,0.08);
+
+            border-radius:50%;
+
+            bottom:-120px;
+
+            right:-120px;
+
+            filter:blur(20px);
+
+        }
+
+        .register-card{
+
+            position:relative;
+
+            z-index:10;
+
+            width:100%;
+
+            max-width:480px;
+
+            background:rgba(255,255,255,0.15);
+
+            -webkit-backdrop-filter:blur(18px);
+
+            backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.2);
+
+            border-radius:30px;
+
+            padding:45px;
+
+            box-shadow:0 20px 50px rgba(0,0,0,0.35);
+
+            animation:fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(25px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .logo{
+
+            text-align:center;
+
+            margin-bottom:20px;
+
+        }
+
+        .logo i{
+
+            font-size:70px;
+
+            color:white;
+
+            background:linear-gradient(135deg,           #162651 #2563eb);
+
+            padding:22px;
+
+            border-radius:50%;
+
+            box-shadow:0 10px 30px rgba(0,0,0,0.25);
+
+        }
+
+        .title{
+
+            text-align:center;
+
+            color:white;
+
+            font-weight:700;
+
+            margin-bottom:10px;
+
+            font-size:32px;
+
+        }
+
+        .subtitle{
+
+            text-align:center;
+
+            color:#e2e8f0;
+
+            margin-bottom:35px;
+
+            font-size:15px;
+
+        }
+
+        .input-group{
+
+            background:white;
+
+            border-radius:14px;
+
+            overflow:hidden;
+
+            margin-bottom:20px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+        }
+
+        .input-group-text{
+
+            background:white;
+
+            border:none;
+
+            color:#2563eb;
+
+            font-size:18px;
+
+        }
+
+        .form-control{
+
+            border:none;
+
+            height:55px;
+
+            font-size:15px;
+
+        }
+
+        .form-control:focus{
+
+            box-shadow:none;
+
+        }
+
+        .btn-register{
+
+            width:100%;
+
+            height:55px;
+
+            border:none;
+
+            border-radius:15px;
+
+            background:
+            linear-gradient(
+            to right,
+            #091e39,
+            #081124
+            );
+
+            color:white;
+
+            font-size:18px;
+
+            font-weight:600;
+
+            transition:0.3s;
+
+            margin-top:10px;
+
+        }
+
+        .btn-register:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:0 12px 25px rgba(22, 42, 86, 0.4);
+
+        }
+
+        .bottom-text{
+
+            text-align:center;
+
+            margin-top:25px;
+
+            color:#e2e8f0;
+
+        }
+
+        .bottom-text a{
+
+            color:white;
+
+            font-weight:600;
+
+            text-decoration:none;
+
+        }
+
+        .bottom-text a:hover{
+
+            text-decoration:underline;
+
+        }
+
+        .errorlist{
+
+            color:#ffb4b4;
+
+            list-style:none;
+
+            padding-left:0;
+
+            margin-bottom:15px;
+
+            font-size:14px;
+
+        }
+
+        @media(max-width:576px){
+
+            .register-card{
+
+                margin:20px;
+
+                padding:35px 25px;
+
+            }
+
+            .title{
+
+                font-size:26px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-card">
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <i class="fa-solid fa-capsules"></i>
+
+    </div>
+
+    <!-- Title -->
+
+    <h1 class="title">
+
+        MediCare Pro
+
+    </h1>
+
+    <p class="subtitle">
+
+        Create your secure medicine reminder account
+    </p>
+
+    <!-- Form -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.errors }}
+
+        <!-- Username -->
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+
+                <i class="fa-solid fa-user"></i>
+
+            </span>
+
+            <input type="text"
+                   name="username"
+                   class="form-control"
+                   placeholder="Enter Username"
+                   required>
+
+        </div>
+
+        <!-- Password -->
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+
+                <i class="fa-solid fa-lock"></i>
+
+            </span>
+
+            <input type="password"
+                   name="password1"
+                   class="form-control"
+                   placeholder="Create Password"
+                   required>
+
+        </div>
+
+        <!-- Confirm Password -->
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+            </span>
+
+            <input type="password"
+                   name="password2"
+                   class="form-control"
+                   placeholder="Confirm Password"
+                   required>
+
+        </div>
+
+        <!-- Button -->
+
+        <button type="submit"
+                class="btn-register">
+
+            Create Account
+
+        </button>
+
+    </form>
+
+    <!-- Bottom -->
+
+    <div class="bottom-text">
+
+        Already have an account?
+
+        <a href="/login/">
+
+            Login Here
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

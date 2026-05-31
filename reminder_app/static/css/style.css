@@ -1,0 +1,115 @@
+body{
+    background: linear-gradient(to right, #eef2f3, #dfe9f3);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+
+.custom-navbar{
+    background: linear-gradient(90deg, #141e30, #243b55);
+    padding: 15px 0;
+}
+
+.navbar-brand{
+    letter-spacing: 1px;
+}
+
+/* Dashboard Cards */
+
+.dashboard-card{
+    border:none;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.dashboard-card:hover{
+    transform: translateY(-8px);
+}
+
+/* Table Card */
+
+.card{
+    border:none;
+    border-radius:20px;
+}
+
+/* Table */
+
+.table thead{
+    background:#243b55;
+    color:white;
+}
+
+.table th{
+    font-size:16px;
+}
+
+.table td{
+    vertical-align:middle;
+}
+
+/* Buttons */
+
+.btn{
+    border-radius:10px;
+    padding:8px 16px;
+    font-weight:500;
+}
+
+.add-btn{
+    background:white;
+    color:#243b55;
+    border:none;
+}
+
+.add-btn:hover{
+    background:#dbeafe;
+}
+
+.logout-btn{
+    background:#ff4d4d;
+    color:white;
+    border:none;
+}
+
+.logout-btn:hover{
+    background:#e60000;
+    color:white;
+}
+
+/* Headings */
+
+h2{
+    color:#243b55;
+    font-weight:bold;
+}
+
+/* Mobile Responsive */
+
+@media(max-width:768px){
+
+    .navbar-brand{
+        font-size:22px;
+    }
+
+    .nav-link{
+        margin-top:10px;
+    }
+
+    .btn{
+        width:100%;
+        margin-top:10px;
+    }
+
+}
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    height:100%;
+    width:250px;
+    background: linear-gradient(180deg, #333165, #1e2738);
+    padding:30px 20px;
+    color:white;
+}
